@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { storage } from '../services/storage';
 import { Product, SaleItem } from '../types';
 import { useAuth } from '../context/AuthContext';
-import { Search, Plus, Trash2, ShoppingCart, CheckCircle } from 'lucide-react';
+import { Search, Plus, Trash2, ShoppingCart, CheckCircle, Printer, ArrowRight } from 'lucide-react';
 
 const Sales: React.FC = () => {
   const { user } = useAuth();
@@ -63,31 +63,52 @@ const Sales: React.FC = () => {
     }
   };
 
+  const getCompanyDetails = () => {
+    const saved = localStorage.getItem('suahib_settings');
+    if (saved) return JSON.parse(saved);
+    return {
+      name: 'Suahib Islamic Collection',
+      contact: '0938636225',
+      address: 'Addis Ababa'
+    };
+  };
+
   const filteredProducts = products.filter(p => 
     p.quantity > 0 && (p.name.toLowerCase().includes(searchTerm.toLowerCase()) || p.sku.toLowerCase().includes(searchTerm.toLowerCase()))
   );
 
   if (receipt) {
+    const details = getCompanyDetails();
     return (
-      <div className="flex flex-col items-center justify-center h-full bg-gray-50">
-        <div className="bg-white p-8 rounded-xl shadow-lg max-w-md w-full text-center">
+      <div className="flex flex-col items-center justify-center h-full bg-pink-50 p-4">
+        <div className="bg-white p-8 rounded-xl shadow-lg max-w-md w-full text-center border border-gray-100">
           <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <CheckCircle size={32} className="text-green-600" />
           </div>
           <h2 className="text-2xl font-bold text-gray-800 mb-2">Sale Successful!</h2>
           <p className="text-gray-500 mb-6">Transaction ID: #{receipt}</p>
+          
+          <div className="bg-gray-50 p-4 rounded-lg mb-6 text-sm text-gray-600 space-y-1">
+             <p className="font-serif font-bold text-emerald-900 text-lg">{details.name}</p>
+             <p className="font-medium">Contact: {details.contact}</p>
+             {details.address && <p className="font-medium text-gray-500">Address: {details.address}</p>}
+             <p className="text-xs text-gray-400 mt-2">{new Date().toLocaleString()}</p>
+          </div>
+
           <div className="space-y-3">
             <button 
               onClick={() => window.print()} 
-              className="w-full py-3 bg-gray-800 text-white rounded-lg hover:bg-gray-700 font-medium"
+              className="w-full py-3 bg-gray-800 text-white rounded-lg hover:bg-gray-700 font-medium flex items-center justify-center"
             >
+              <Printer size={18} className="mr-2" />
               Print Receipt
             </button>
             <button 
               onClick={() => setReceipt(null)} 
-              className="w-full py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-medium"
+              className="w-full py-3 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 font-medium flex items-center justify-center"
             >
-              New Sale
+              Start New Sale
+              <ArrowRight size={18} className="ml-2" />
             </button>
           </div>
         </div>
@@ -105,7 +126,7 @@ const Sales: React.FC = () => {
             <input 
               type="text" 
               placeholder="Scan Barcode or Search Product..." 
-              className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-gray-50"
+              className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-pink-50/50"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               autoFocus

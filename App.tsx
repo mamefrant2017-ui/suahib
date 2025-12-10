@@ -8,6 +8,7 @@ import Products from './pages/Products';
 import StockControl from './pages/StockControl';
 import Sales from './pages/Sales';
 import Reports from './pages/Reports';
+import Settings from './pages/Settings';
 
 // Protected Route Wrapper
 const ProtectedRoute = () => {
@@ -38,7 +39,7 @@ const App: React.FC = () => {
             <Route path="/stock" element={<StockControl />} />
             <Route path="/sales" element={<Sales />} />
             <Route path="/reports" element={<Reports />} />
-            <Route path="/settings" element={<div className="p-8 text-gray-500">System Settings (Profile, Logo, Preferences)</div>} />
+            <Route path="/settings" element={<Settings />} />
           </Route>
         </Routes>
       </Router>
